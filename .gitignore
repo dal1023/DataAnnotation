@@ -1,0 +1,37 @@
+# PDRS Custom
+test-fs/
+
+*.tmp
+
+
+# IDE
+.vscode/
+.idea/
+.gradle/
+*.iml
+*.iws
+
+# Python
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.python-version
+venv/
+.venv/
+dist/
+build/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+._*
+__MACOSX/
+
+# Fix typos
+*.xlsx
+
+# Fix stray quote line
+org.eclipse.*
