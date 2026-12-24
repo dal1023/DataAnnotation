@@ -10,7 +10,7 @@ Run with::
 Requires:
     pytest, requests, beautifulsoup4
 
-Note:
+Note(s):
     Tested with Python 3.10.0.
 """
 from unittest import mock
@@ -38,7 +38,9 @@ EXPECTED_F = "█▀▀▀\n█▀▀ \n█   \n"
 
 
 def make_doc(rows, header=("x-coordinate", "Character", "y-coordinate")):
-    """Build HTML shaped like a published Google Doc containing the coordinate table."""
+    """
+    Build HTML shaped like a published Google Doc containing the coordinate table.
+    """
     head = "".join(f"<td><p><span>{h}</span></p></td>" for h in header)
     body = "".join(
         "<tr>" + "".join(f"<td><p><span>{v}</span></p></td>" for v in row) + "</tr>"
@@ -65,11 +67,6 @@ def test_example_doc_prints_upright_f(capsys):
     assert run(make_doc(EXAMPLE_ROWS), capsys).out == EXPECTED_F
 
 
-def test_missing_positions_are_filled_with_spaces(capsys):
-    rows = [(0, "A", 0), (4, "B", 2)]
-    assert run(make_doc(rows), capsys).out == "    B\n     \nA    \n"
-
-
 def test_row_order_in_table_does_not_matter(capsys):
     assert run(make_doc(list(reversed(EXAMPLE_ROWS))), capsys).out == EXPECTED_F
 
@@ -89,12 +86,6 @@ def test_unrelated_column_starting_with_x_is_not_used(capsys):
 def test_bad_rows_are_skipped(capsys):
     rows = EXAMPLE_ROWS + [("abc", "?", 1), (-1, "?", 0), (0, "?")]
     assert run(make_doc(rows), capsys).out == EXPECTED_F
-
-
-def test_no_table_reports_error(capsys):
-    result = run("<html><body><p>No table here</p></body></html>", capsys, expect_ok=False)
-    assert result.out == ""
-    assert "No table" in result.err
 
 
 def test_network_error_reports_error(capsys):

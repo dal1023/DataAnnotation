@@ -55,6 +55,7 @@ Note(s):
    PEP 257 Documentation Docstring Convention
    IDE: PyCharm Community Edition 2025.1.6.2
    Ran using Python 3.10.0
+   virtualenv = 20.30.0
 """
 import sys
 
@@ -292,8 +293,8 @@ def print_secret_message(url):
         url: Address of the published Google Doc (the ``/pub`` link).
 
     Returns:
-        True if the grid was printed. False if the document couldn't be
-        fetched or parsed; the reason is printed to stderr and nothing is
+        True if the grid was printed.
+        False if the document couldn't be fetched or parsed; the reason is printed to stderr and nothing is
         printed to stdout.
 
     Example:
