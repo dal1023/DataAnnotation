@@ -24,30 +24,37 @@ Note(s):
    virtualenv = 20.30.0
 """
 import sys
-from os import WCONTINUED
+import time
 
 from secret_message import print_secret_message
 
 URL = "https://docs.google.com/document/d/e/2PACX-1vTMOmshQe8YvaRXi6gEPKKlsC6UpFJSMAk4mQjLm_u1gmHdVVTaeh7nBNFBRlui0sTZ-snGwZM4DBCT/pub"
-BAD_URL = "https://docs.google.com/document/e/2PACX-1vTMOmshQe8YvaRXi6gEPKKlsC6UpFJSMAk4mQjLm_u1gmHdVVTaeh7nBNFBRlui0sTZ-snGwZM4/pub"
+BAD_URL = "https://docs.google.com/document/Z-snGwZM4/pub"
 EMPTY_URL = ""
 
 
 def run_secret_message(url):
-    if not print_secret_message(url):
-        print("Something went wrong")
-    else:
+    if print_secret_message(url):
         print("\nSuccess")
+
+def run_secret_message_missing_param():
+    try:
+        print("\nTEST: Missing Required Param --> print_secret_message()")
+        print_secret_message()
+    except TypeError as e:
+        print(f"{e}")
 
 
 def good_url():
-    print("\nGood URL:")
-    run_secret_message(URL)
-
+    try:
+        print(f"\nTEST: Good URL: {URL}")
+        run_secret_message(URL)
+    except  (RuntimeError, ValueError) as e:
+        return True
 
 def bad_url():
     try:
-        print("\nBad URL:")
+        print(f"\nTEST: Bad URL: {BAD_URL}")
         run_secret_message(BAD_URL)
     except (RuntimeError, ValueError) as e:
         print(f"{e}")
@@ -55,7 +62,7 @@ def bad_url():
 
 def empty_url():
     try:
-        print("\nEMPTY URL:")
+        print("\nTEST: EMPTY URL:")
         run_secret_message(EMPTY_URL)
     except (RuntimeError, ValueError) as e:
         print(f"{e}")
@@ -65,8 +72,12 @@ def main():
     print("\nDataAnnnotation Coding Exercise:")
     print("─────────────────────────────────")
     good_url()
-    empty_url()
+    time.sleep(1)
     bad_url()
+    time.sleep(1)
+    empty_url()
+    time.sleep(1)
+    run_secret_message_missing_param()
     sys.exit(0)
 
 if __name__ == "__main__":

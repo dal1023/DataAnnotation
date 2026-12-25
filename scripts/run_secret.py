@@ -2,18 +2,12 @@
 ──────────────────────────────────────────────────────────────────────────
 Description:
 ──────────────────────────────────────────────────────────────────────────
-Run print_secret_message from secret_message.py for a published Google Doc URL.
+Run print_secret_message from secret_message.py giving a published Google Doc URL.
 
 ──────────────────────────────────────────────────────────────────────────
 Usage:
 ──────────────────────────────────────────────────────────────────────────
     python run_secret.py
-
-──────────────────────────────────────────────────────────────────────────
-Example:
-──────────────────────────────────────────────────────────────────────────
-    run_secret.py
-    url: https://docs.google.com/document/d/e/2PACX-1vTMOmshQe8YvaRXi6gEPKKlsC6UpFJSMAk4mQjLm_u1gmHdVVTaeh7nBNFBRlui0sTZ-snGwZM4DBCT/pub
 
 ──────────────────────────────────────────────────────────────────────────
 Note(s):
@@ -35,11 +29,7 @@ def main():
     print("────────────────────────────────\n")
 
     if not print_secret_message(URL):
-        print("Something went wrong")
         sys.exit(1)
-    else:
-        print("\nSuccess")
-
 
 if __name__ == "__main__":
     main()

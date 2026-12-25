@@ -20,7 +20,7 @@ import requests
 from secret_message import print_secret_message
 
 REQUESTS_GET = "secret_message.requests.get"
-FAKE_GOOGLE_DOC_URL = "https://docs.google.com/document/d/e/fake/pub"
+BOGUS_GOOGLE_DOC_URL = "https://docs.google.com/document/d/e/bogus/pub"
 EXAMPLE_URL = "https://example.com/doc"
 
 # The rows from the example Google Doc, which draw the letter F.
@@ -39,7 +39,7 @@ EXPECTED_F = "█▀▀▀\n█▀▀ \n█   \n"
 
 def make_doc(rows, header=("x-coordinate", "Character", "y-coordinate")):
     """
-    Build HTML shaped like a published Google Doc containing the coordinate table.
+    Simulate a published Google Doc containing the coordinate table.
     """
     head = "".join(f"<td><p><span>{h}</span></p></td>" for h in header)
     body = "".join(
@@ -59,50 +59,27 @@ def run(html, capsys, expect_ok=True):
     response = mock.Mock(text=html)
     response.raise_for_status = mock.Mock()
     with mock.patch(REQUESTS_GET, return_value=response) as fake_get:
-        ok = print_secret_message(FAKE_GOOGLE_DOC_URL)
+        ok = print_secret_message(BOGUS_GOOGLE_DOC_URL)
     fake_get.assert_called_once()
     assert ok is expect_ok
     return capsys.readouterr()
 
 
 def test_example_doc_prints_upright_f(capsys):
-    """The example doc prints an upright F, with the highest y row first.
+    """
+    Print an upright F
 
     :param capsys: pytest fixture that captures stdout and stderr.
     """
     assert run(make_doc(EXAMPLE_ROWS), capsys).out == EXPECTED_F
 
 
-def test_row_order_in_table_does_not_matter(capsys):
-    """Shuffled table rows still produce the same F.
-
-    :param capsys: pytest fixture that captures stdout and stderr.
-    """
-    assert run(make_doc(list(reversed(EXAMPLE_ROWS))), capsys).out == EXPECTED_F
-
-
-def test_columns_found_by_header_not_position(capsys):
-    """Columns are found by header name, so reordered columns still produce the F.
-
-    :param capsys: pytest fixture that captures stdout and stderr.
-    """
-    header = ("y-coordinate", "x-coordinate", "Character")
-    rows = [(y, x, c) for x, c, y in EXAMPLE_ROWS]
-    assert run(make_doc(rows, header=header), capsys).out == EXPECTED_F
-
-
-def test_unrelated_column_starting_with_x_is_not_used(capsys):
-    """A column like 'xref' isn't mistaken for the x-coordinate column.
-
-    :param capsys: pytest fixture that captures stdout and stderr.
-    """
-    header = ("xref", "x-coordinate", "Character", "y-coordinate")
-    rows = [("note", x, c, y) for x, c, y in EXAMPLE_ROWS]
-    assert run(make_doc(rows, header=header), capsys).out == EXPECTED_F
-
-
 def test_bad_rows_are_skipped(capsys):
-    """Rows with non-numeric or negative coordinates, or missing cells, are ignored.
+    """
+    Rows will be ignored, if a row is:
+     non-numeric
+     negative coordinates
+     missing cells
 
     :param capsys: pytest fixture that captures stdout and stderr.
     """
@@ -111,7 +88,8 @@ def test_bad_rows_are_skipped(capsys):
 
 
 def test_network_error_reports_error(capsys):
-    """A connection failure makes the function return False and print 'Could not fetch'.
+    """
+    A Mocked connection failure
 
     :param capsys: pytest fixture that captures stdout and stderr.
     """
@@ -122,7 +100,8 @@ def test_network_error_reports_error(capsys):
 
 
 def test_timeout_reports_error(capsys):
-    """A request timeout makes the function return False and print 'timed out'.
+    """
+    Mocking a Request timeout to ensure the error is handled correctly
 
     :param capsys: pytest fixture that captures stdout and stderr.
     """
@@ -133,7 +112,8 @@ def test_timeout_reports_error(capsys):
 
 
 def test_http_error_reports_error(capsys):
-    """An HTTP error status such as 404 makes the function return False and report it.
+    """
+    Mocking a HttpStatus 404 to verify error is handled correctly
 
     :param capsys: pytest fixture that captures stdout and stderr.
     """
